@@ -1,0 +1,22 @@
+version: "3"
+services:
+  api:
+    image: registry.gitlab.com/deverhoodht/infrastructure/fastapi-base/fastapi-base:python3.9
+    ports:
+    - "8000:80"
+    expose:
+    - "80"
+    volumes:
+    - ./backend:/app
+    working_dir: /app
+    command: ["/start-reload.sh"]
+  web:
+    image: node:lts-alpine
+    ports:
+      - "3000:3000"
+    expose:
+      - "3000"
+    volumes:
+      - ./web-frontend:/app
+    working_dir: /app
+    command: ["./start-dev.sh"]
